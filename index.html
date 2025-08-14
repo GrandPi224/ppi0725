@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hot Leading PPI Items - July 2025</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d1b1b 50%, #1a1a1a 100%);
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .date-badge {
+            display: inline-block;
+            background: linear-gradient(45deg, #ff4757, #ff6b7a);
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(255, 71, 87, 0.3);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .title {
+            font-size: 48px;
+            font-weight: bold;
+            color: white;
+            margin-bottom: 10px;
+            text-shadow: 0 0 30px rgba(255, 255, 255, 0.3);
+        }
+
+        .subtitle {
+            font-size: 20px;
+            color: white;
+            opacity: 0.9;
+            margin-bottom: 30px;
+        }
+
+        .fire-emoji {
+            font-size: 60px;
+            animation: fire 1.5s ease-in-out infinite alternate;
+            margin: 0 20px;
+        }
+
+        @keyframes fire {
+            0% { transform: scale(1) rotate(-5deg); }
+            100% { transform: scale(1.1) rotate(5deg); }
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 71, 87, 0.2);
+        }
+
+        .section-title {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-align: center;
+            background: linear-gradient(45deg, #ff4757, #ff8787);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .item-card {
+            background: rgba(13, 27, 42, 0.8);
+            border-radius: 15px;
+            padding: 20px;
+            border-left: 5px solid;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(13, 27, 42, 0.3);
+        }
+
+        .item-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.03), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s;
+        }
+
+        .item-card:hover::before {
+            transform: translateX(100%);
+        }
+
+        .item-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(13, 27, 42, 0.5);
+            background: rgba(13, 27, 42, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .extreme { border-left-color: #ff4757; }
+        .high { border-left-color: #ff7675; }
+        .moderate { border-left-color: #fdcb6e; }
+        .negative { border-left-color: #00b894; }
+
+        .item-name {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #ffffff;
+        }
+
+        .item-change {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .extreme .item-change { color: #ff4757; }
+        .high .item-change { color: #ff7675; }
+        .moderate .item-change { color: #fdcb6e; }
+        .negative .item-change { color: #00b894; }
+
+        .item-period {
+            font-size: 12px;
+            opacity: 0.7;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .insights {
+            background: linear-gradient(135deg, rgba(255, 71, 87, 0.1), rgba(255, 135, 135, 0.1));
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 30px;
+            border: 1px solid rgba(255, 71, 87, 0.2);
+        }
+
+        .insights h3 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #ff6b7a;
+            text-align: center;
+        }
+
+        .insight-text {
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            opacity: 0.9;
+        }
+
+        .category-legend {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+        }
+
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 14px;
+            opacity: 0.7;
+        }
+
+        .footer-brand {
+            font-weight: bold;
+            color: #ff6b7a;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .title { font-size: 32px; }
+            .container { padding: 15px; }
+            .section { padding: 20px; }
+            .category-legend { gap: 15px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="date-badge">📊 JULY 2025 PPI RELEASE</div>
+            <h1 class="title">🔥 HOT LEADING PPI ITEMS 🔥</h1>
+            <p class="subtitle">Producer Price Index Hotters and Heaters</p>
+            <div>
+                <span class="fire-emoji">🔥</span>
+                <span class="fire-emoji">🔥</span>
+                <span class="fire-emoji">🔥</span>
+            </div>
+        </div>
+
+        <div class="category-legend">
+            <div class="legend-item">
+                <div class="legend-color" style="background: #ff4757;"></div>
+                <span>🌋 Extreme (15%+)</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: #ff7675;"></div>
+                <span>🔥 High (5-15%)</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: #fdcb6e;"></div>
+                <span>☀️ Moderate (2-5%)</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: #00b894;"></div>
+                <span>❄️ Cooling (Negative)</span>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">🌶️ SUMMER HEATERS (Monthly Changes)</h2>
+            <div class="grid">
+                <div class="item-card extreme">
+                    <div class="item-name">🥬 Fresh and Dry Vegetables</div>
+                    <div class="item-change">+38.9%</div>
+                    <div class="item-period">July Month-over-Month</div>
+                </div>
+                <div class="item-card high">
+                    <div class="item-name">⛽ Jet Fuel</div>
+                    <div class="item-change">+12.5%</div>
+                    <div class="item-period">July Month-over-Month</div>
+                </div>
+                <div class="item-card high">
+                    <div class="item-name">🚛 No. 2 Diesel Fuel</div>
+                    <div class="item-change">+11.8%</div>
+                    <div class="item-period">July Month-over-Month</div>
+                </div>
+                <div class="item-card high">
+                    <div class="item-name">🥛 Raw Milk</div>
+                    <div class="item-change">+9.1%</div>
+                    <div class="item-period">July Month-over-Month</div>
+                </div>
+                <div class="item-card high">
+                    <div class="item-name">🥚 Eggs for Fresh Use</div>
+                    <div class="item-change">+7.3%</div>
+                    <div class="item-period">July Month-over-Month</div>
+                </div>
+                <div class="item-card high">
+                    <div class="item-name">💰 Portfolio Management</div>
+                    <div class="item-change">+5.8%</div>
+                    <div class="item-period">July Month-over-Month</div>
+                </div>
+                <div class="item-card moderate">
+                    <div class="item-name">🏢 Securities Brokerage Services</div>
+                    <div class="item-change">+3.2%</div>
+                    <div class="item-period">July Month-over-Month</div>
+                </div>
+                <div class="item-card moderate">
+                    <div class="item-name">📦 Courier & Postal Services</div>
+                    <div class="item-change">+2.9%</div>
+                    <div class="item-period">July Month-over-Month</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">🔥 YEARLY HOTTIES (12-Month Changes)</h2>
+            <div class="grid">
+                <div class="item-card extreme">
+                    <div class="item-name">🦃 Slaughter Turkeys</div>
+                    <div class="item-change">+41.1%</div>
+                    <div class="item-period">12-Month Change</div>
+                </div>
+                <div class="item-card extreme">
+                    <div class="item-name">🥚 Eggs for Fresh Use</div>
+                    <div class="item-change">+36.3%</div>
+                    <div class="item-period">12-Month Change</div>
+                </div>
+                <div class="item-card extreme">
+                    <div class="item-name">⚡ Primary Nonferrous Metals</div>
+                    <div class="item-change">+34.8%</div>
+                    <div class="item-period">12-Month Change</div>
+                </div>
+                <div class="item-card extreme">
+                    <div class="item-name">🐄 Slaughter Hogs</div>
+                    <div class="item-change">+25.0%</div>
+                    <div class="item-period">12-Month Change</div>
+                </div>
+                <div class="item-card extreme">
+                    <div class="item-name">🐮 Slaughter Cattle</div>
+                    <div class="item-change">+20.7%</div>
+                    <div class="item-period">12-Month Change</div>
+                </div>
+                <div class="item-card extreme">
+                    <div class="item-name">🥬 Fresh and Dry Vegetables</div>
+                    <div class="item-change">+16.4%</div>
+                    <div class="item-period">12-Month Change</div>
+                </div>
+                <div class="item-card high">
+                    <div class="item-name">💰 Portfolio Management</div>
+                    <div class="item-change">+13.3%</div>
+                    <div class="item-period">12-Month Change</div>
+                </div>
+                <div class="item-card high">
+                    <div class="item-name">🚚 Courier & Postal Services</div>
+                    <div class="item-change">+8.7%</div>
+                    <div class="item-period">12-Month Change</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">❄️ COOLING TRENDS (Deflationary Pressures)</h2>
+            <div class="grid">
+                <div class="item-card negative">
+                    <div class="item-name">⛽ Gasoline</div>
+                    <div class="item-change">-13.6%</div>
+                    <div class="item-period">12-Month Change</div>
+                </div>
+                <div class="item-card negative">
+                    <div class="item-name">🛢️ Crude Petroleum</div>
+                    <div class="item-change">-16.6%</div>
+                    <div class="item-period">12-Month Change</div>
+                </div>
+                <div class="item-card negative">
+                    <div class="item-name">📄 Recyclable Paper</div>
+                    <div class="item-change">-42.5%</div>
+                    <div class="item-period">12-Month Change</div>
+                </div>
+                <div class="item-card negative">
+                    <div class="item-name">💼 Business Loans</div>
+                    <div class="item-change">-20.5%</div>
+                    <div class="item-period">12-Month Change</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="insights">
+            <h3>🔍 Key Market Insights</h3>
+            <div class="insight-text">
+                <strong>🌶️ Food Price Explosion:</strong> Fresh vegetables led the surge with a staggering 38.9% monthly increase, while agricultural products including eggs (+36.3% yearly) and livestock continue to show extreme inflation pressures.
+            </div>
+            <div class="insight-text">
+                <strong>⛽ Energy Market Volatility:</strong> Diesel fuel and jet fuel spiked over 11% in July alone, yet gasoline and crude oil show significant 12-month declines, indicating sector-specific supply dynamics.
+            </div>
+            <div class="insight-text">
+                <strong>💰 Financial Services Heat:</strong> Portfolio management services jumped 5.8% monthly and 13.3% annually, suggesting increased demand for investment services amid market volatility.
+            </div>
+            <div class="insight-text">
+                <strong>📈 Overall PPI Acceleration:</strong> Final demand prices rose 0.9% in July - the largest monthly increase since March 2022, with services driving over three-quarters of the advance at 1.1%.
+            </div>
+            <div class="insight-text">
+                <strong>🎯 Core Trends:</strong> Excluding foods, energy, and trade services, prices still rose 0.6% monthly - the largest increase since March 2022, indicating broad-based inflationary pressures.
+            </div>
+        </div>
+
+        <div class="footer">
+            <div class="footer-brand">📊 CHIPLIST ANALYTICS</div>
+            <div>Producer Price Index Analysis | July 2025 | Source: U.S. Bureau of Labor Statistics</div>
+            <div style="margin-top: 10px; font-size: 12px;">
+                ⚠️ This report is for informational purposes only and should not be considered as investment advice.
+            </div>
+            
+            
+            <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.1);">
+                <div style="color: #000000; font-weight: 700; font-size: 1.1rem; margin-bottom: 20px; background: rgba(255, 255, 255, 0.9); padding: 10px 20px; border-radius: 25px; display: inline-block;">
+                    Have a nice day! —Chiplist ✨
+                </div>
+                <div style="color: #003366; font-weight: 700; font-size: 2.2rem; margin-bottom: 15px;">
+                    Wealth Management for Main Street
+                </div>
+                <div style="color: #000000; font-weight: 700; font-size: 1.1rem; margin-bottom: 30px; background: rgba(255, 255, 255, 0.9); padding: 15px; border-radius: 10px; display: inline-block;">
+                    To learn more, just email <a href="mailto:ASKCHIP@1db.com" style="color: #000000; text-decoration: none; background: #ffd93d; padding: 5px 10px; border-radius: 5px; font-weight: 700;">ASKCHIP@1db.com</a>
+                </div>
+                <div style="font-size: 0.8rem; font-style: italic; color: #b8b8d4; line-height: 1.4; max-width: 800px; margin: 0 auto; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.1);">
+                    IMPORTANT DISCLAIMER: The opinions made herein are for informational purposes and are not recommendations to any person to buy or sell any securities. The information is deemed to be reliable but its accuracy and completeness are not guaranteed. 1st Discount Brokerage does not accept any liability for the use of this column. Readers of this column who buy or sell securities based on the information in this column are solely responsible for their actions. Investors/traders are advised to satisfy themselves before making any investment. Nothing published on this site/article should be considered as investment advice. It's not an offer to buy or sell any security. Readers are solely responsible for their profits or losses.
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
